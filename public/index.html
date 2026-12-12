@@ -1,0 +1,87 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0709"><title>IMPOSTER — Trust No One</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="logo"><span class="logo-mark" data-art="mask"></span><div class="brand">IMPOSTER<span>TRUST NO ONE</span></div></div><div class="tag">ONLINE GAME</div></header>
+<main>
+<section id="home" class="panel">
+  <div class="art art-wide" data-art="table"></div>
+  <h1>من هو <em>المحتال؟</em></h1><p class="muted">غرفة واحدة، أسرار كثيرة… لا تثق بأحد.</p>
+  <div class="actions"><button id="createBtn" class="primary">إنشاء غرفة Narrator</button><button id="joinToggle" class="secondary">دخول لاعب</button></div>
+  <div id="joinBox" class="hidden"><input id="joinCode" placeholder="رمز الغرفة"><input id="joinName" placeholder="اسمك" maxlength="24"><button id="joinBtn" class="primary">دخول الغرفة</button></div>
+  <div id="createBox" class="hidden"><input id="hostName" placeholder="اسم Narrator" value="Narrator"><label>عدد اللاعبين المطلوب<input id="playerLimit" type="number" min="3" max="30" value="12"></label><button id="hostCreate" class="primary">إنشاء الغرفة</button></div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="topline"><span id="phase">LOBBY</span><span id="codeLabel"></span></div>
+
+  <div id="playerView" class="panel hidden">
+    <h2 id="welcome"></h2><p class="muted" id="playerStatus">بانتظار Narrator…</p>
+    <div id="envelope" class="envelope hidden">
+      <div class="env-stage"><div class="env">
+        <div class="env-back"></div>
+        <div class="env-letter"><span>TOP SECRET</span><b>؟</b></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal" data-art="mask"></div>
+      </div></div>
+      <h2>ظرفك السري</h2><p class="muted">تأكد أنك وحدك قبل فتحه.</p>
+      <button id="openCard" class="primary">فتح الظرف</button>
+    </div>
+    <div id="myCard" class="secret-card hidden"></div>
+    <button id="readyBtn" class="primary wide hidden">تم — جاهز</button>
+    <div id="voteBox" class="hidden">
+      <div class="art art-small" data-art="ballot"></div>
+      <h3>صوّت على المشتبه فيه</h3>
+      <div class="vote-progress"><div id="voteProgressFill"></div></div><p id="voteProgressText" class="muted center"></p>
+      <div id="voteChoices"></div><p id="voteStatus" class="muted center"></p>
+    </div>
+  </div>
+
+  <div id="guessStage" class="panel stage hidden">
+    <div class="art" data-art="speak"></div>
+    <h2 id="guessTitle"></h2><p class="muted" id="guessText"></p>
+    <div id="verdictBox" class="hidden">
+      <p class="secret-word">الكلمة السرية: <b id="verdictWord"></b></p>
+      <button id="guessRight" class="primary wide">عرف الكلمة — يفوز المحتالون</button>
+      <button id="guessWrong" class="secondary wide">إجابة خاطئة — يُقصى</button>
+    </div>
+  </div>
+
+  <div id="hostView" class="panel hidden">
+    <h2>لوحة تحكم Narrator</h2>
+    <div class="room-share"><strong id="shareCode"></strong><button id="copyInvite" class="secondary">نسخ رابط الدعوة</button><img id="qr" alt="QR Code" class="qr"></div>
+    <div id="hostSetup">
+      <label>الكلمة السرية<input id="secretWord" placeholder="مثال: البحر"></label>
+      <label>Hint للمحتال<input id="secretHint" placeholder="مثال: مكان واسع"></label>
+      <label>عدد المحتالين<input id="imposterCount" type="number" min="1" value="1"></label>
+      <label>وقت حديث كل لاعب (بالثواني)<input id="turnSeconds" type="number" min="10" max="600" step="5" value="60"></label>
+      <div class="chips"><button type="button" data-seconds="30">30 ثا</button><button type="button" data-seconds="60">دقيقة</button><button type="button" data-seconds="90">دقيقة ونصف</button><button type="button" data-seconds="120">دقيقتين</button></div>
+      <button id="startGame" class="primary wide">توزيع الأدوار</button>
+    </div>
+    <div class="hostTools">
+      <h3>اللاعبون</h3><div id="players"></div>
+      <div id="voteSheet" class="hidden"><h3>من صوّت على من</h3><div id="ballots"></div><p id="voteTally" class="muted"></p></div>
+      <p id="voteHostStatus" class="muted"></p>
+      <div id="hostActions" class="hidden">
+        <button id="beginWords" class="primary wide">بدء تسجيل الكلمات</button>
+        <div id="wordEntry" class="hidden"><h3>تسجيل كلمات اللاعبين</h3><label>اللاعب<select id="wordPlayer"></select></label><label>الكلمة التي قالها<input id="playerWord" placeholder="اكتب الكلمة كما قالها اللاعب"></label><button id="saveWord" class="primary">حفظ الكلمة</button><button id="finishWords" class="secondary">إظهار الكلمات</button><p id="wordProgress" class="muted"></p></div>
+        <button id="beginVote" class="primary wide" disabled>بدء التصويت</button><p id="analysisStatus" class="muted"></p>
+        <button id="newRound" class="primary wide">جولة جديدة بنفس اللاعبين</button>
+        <button id="imposterWin" class="secondary">إعلان فوز Imposter</button>
+      </div>
+      <details id="secretBox" class="hidden"><summary>الأدوار السرية</summary><div id="secretRoster"></div></details>
+      <button id="newGameBtn" class="primary wide hidden">لعبة جديدة بنفس اللاعبين</button>
+    </div>
+  </div>
+
+  <div id="analysisView" class="panel stage hidden">
+    <h2>مرحلة التحليل</h2>
+    <div class="timer" id="timer"><span id="timerText"></span></div>
+    <h3 id="speaker"></h3><p class="muted" id="turnInfo"></p>
+    <div id="timeControls" class="controls hidden"><button id="pauseBtn" class="secondary">إيقاف الوقت</button><button id="nextSpeaker" class="primary">تخطَّ إلى التالي</button></div>
+  </div>
+  <div id="publicWords" class="panel hidden"><h2>كلمات اللاعبين</h2><div id="wordsList"></div></div>
+  <div id="eliminationReveal" class="panel stage hidden"></div>
+  <div id="result" class="panel stage hidden"></div>
+</section>
+</main>
+<footer>IMPOSTER · <a href="https://instagram.com/luisnx__0" target="_blank" rel="noreferrer">Instagram @luisnx__0</a></footer>
+<script src="/socket.io/socket.io.js"></script><script src="art.js"></script><script src="app.js"></script></body></html>
